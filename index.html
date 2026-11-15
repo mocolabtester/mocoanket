@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahlaki İkilemler ve Karar Verme Süreçleri Araştırması</title>
+    <meta property="og:title" content="Ahlaki İkilemler ve Karar Verme Süreçleri Araştırması">
+    <meta name="description" content="Ahlaki İkilemler ve Karar Verme Süreçleri Üzerine Bilimsel Araştırma">
+    <meta property="og:description" content="Ahlaki İkilemler ve Karar Verme Süreçleri Üzerine Bilimsel Araştırma">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Progress Bar Indicator -->
+        <header class="app-header">
+            <h1 class="logo-title">Bilişsel Davranış ve Ahlak Çalışması</h1>
+            <div class="progress-wrapper" id="progress-container">
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-bar"></div>
+                </div>
+                <div class="progress-steps">
+                    <span class="step-dot active" data-step="welcome" title="Giriş"></span>
+                    <span class="step-dot" data-step="birth-month" title="Doğum Ayı"></span>
+                    <span class="step-dot" data-step="instructions-d1" title="Yönerge 1"></span>
+                    <span class="step-dot" data-step="d1-init" title="İkilem 1"></span>
+                    <span class="step-dot" data-step="d1-ai" title="AI Tartışma 1"></span>
+                    <span class="step-dot" data-step="d1-post" title="Değerlendirme 1"></span>
+                    <span class="step-dot" data-step="instructions-d2" title="Yönerge 2"></span>
+                    <span class="step-dot" data-step="d2-init" title="İkilem 2"></span>
+                    <span class="step-dot" data-step="d2-ai" title="AI Tartışma 2"></span>
+                    <span class="step-dot" data-step="d2-post" title="Değerlendirme 2"></span>
+                    <span class="step-dot" data-step="scales" title="Ölçekler"></span>
+                    <span class="step-dot" data-step="debrief" title="Bilgilendirme"></span>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- 1. WELCOME SCREEN -->
+            <section id="view-welcome" class="card active">
+                <h2 class="section-title text-gradient">Araştırma Katılım ve Onam Formu</h2>
+                <div class="info-box">
+                    <p>Sizi Psikoloji Lisans Öğrencisi Emre Çelik, Uzman Psikolog Hande Şenel ve Dr. Öğr. Üyesi Büşra Eylem Aktaş tarafından yürütülen “Ahlaki İkilemler ve Karar Verme Süreçleri” konulu araştırmaya davet ediyoruz. Bu çalışmanın amacı karar verme süreçlerine ilişkin bazı bilgilerin saptanmasıdır. Araştırmada sizden tahminen 15-20 dakika kadar süre ayırmanız istenmektedir. Bu çalışmaya katılmak tamamen gönüllülük esasına dayanmaktadır. Çalışmanın amacına ulaşması için sizden beklenen, kimsenin baskısı veya telkini altında olmadan, size en uygun gelen cevapları içtenlikle verecek şekilde cevaplamanızdır. Bu formu okuyup onaylamanız, araştırmaya katılmayı kabul ettiğiniz anlamına gelecektir. Ancak çalışmaya katılmama veya katıldıktan sonra herhangi bir anda çalışmayı bırakma hakkına da sahipsiniz. Bu çalışmadan elde edilecek bilgiler tamamen araştırma amacı ile kullanılacak olup kişisel bilgileriniz gizli tutulacaktır; ancak verileriniz yayın amacı ile kullanılabilir. Çalışmanın günlük yaşamın ötesinde bilinen herhangi bir fiziksel veya psikolojik riski bulunmamaktadır. Sohbet aşamasındaki yazılı yanıtlarınız üçüncü taraf bulut altyapıları ve dijital işleme araçları aracılığıyla işlenecek ve tüm verileriniz anonim olarak yalnızca araştırmacıların erişebildiği Google Sheets tablosunda saklanacaktır. Araştırma tasarımının doğası gereği, çalışmaya dair bazı bilgiler katılım sonrasındaki bilgilendirme aşamasında detaylı olarak açıklanacaktır. Eğer araştırmanın amacı ile ilgili verilen bu bilgiler dışında şimdi veya sonra daha fazla bilgiye ihtiyaç duyarsanız araştırmacıya emrecelik2614@gmail.com e-posta adresi üzerinden ulaşabilirsiniz. Araştırma tamamlandığında genel sonuçların sizinle paylaşılmasını istiyorsanız lütfen araştırmacıya iletiniz.</p>
+                </div>
+
+                <div class="consent-agreement">
+                    <label class="custom-checkbox">
+                        <input type="checkbox" id="consent-check">
+                        <span class="checkmark"></span>
+                        <span class="checkbox-text">Bilgilendirilmiş Gönüllü Onam Formu’nu okudum, anladım. Verilerimin bilimsel amaçlara anonim olarak kullanılmasını kabul ediyorum ve çalışmaya katılmayı onaylıyorum.</span>
+                    </label>
+                </div>
+
+                <div class="action-footer">
+                    <button class="btn btn-primary" id="btn-start" disabled>
+                        <span>Onayla ve Devam Et</span> <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 1a. BIRTH MONTH SCREEN (DEDICATED COUNTERBALANCING INTAKE) -->
+            <section id="view-birth-month" class="card">
+                <h2 class="section-title text-gradient">Doğum Ayınız</h2>
+                <p class="mb-4" style="color: var(--text-muted); font-size: 0.95rem;">Lütfen doğduğunuz ayı aşağıdan seçiniz:</p>
+
+                <div class="form-group mb-4" style="background: var(--surface-light); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--border-color); max-width: 480px; margin-left: auto; margin-right: auto;">
+                    <label for="select-birth-month" class="form-label required" style="font-size: 1rem; font-weight: 600; color: #ffffff; display: flex; align-items: center; gap: 8px; margin-bottom: 0.5rem;">
+                        <i class="fa-solid fa-calendar-days" style="color: var(--primary-color);"></i> Doğum Ayı:
+                    </label>
+                    <select id="select-birth-month" class="custom-select" style="width: 100%; font-size: 1rem; padding: 0.75rem 1rem;">
+                        <option value="" disabled selected>Lütfen ay seçiniz...</option>
+                        <option value="1">Ocak (1. Ay)</option>
+                        <option value="2">Şubat (2. Ay)</option>
+                        <option value="3">Mart (3. Ay)</option>
+                        <option value="4">Nisan (4. Ay)</option>
+                        <option value="5">Mayıs (5. Ay)</option>
+                        <option value="6">Haziran (6. Ay)</option>
+                        <option value="7">Temmuz (7. Ay)</option>
+                        <option value="8">Ağustos (8. Ay)</option>
+                        <option value="9">Eylül (9. Ay)</option>
+                        <option value="10">Ekim (10. Ay)</option>
+                        <option value="11">Kasım (11. Ay)</option>
+                        <option value="12">Aralık (12. Ay)</option>
+                    </select>
+                </div>
+
+                <div class="action-footer">
+                    <button class="btn btn-secondary" id="btn-birth-month-back">
+                        <i class="fa-solid fa-arrow-left"></i> <span>Geri</span>
+                    </button>
+                    <button class="btn btn-primary" id="btn-birth-month-next" disabled>
+                        <span>Devam Et</span> <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 1b. STUDY INSTRUCTIONS SCREEN 1 -->
+            <section id="view-instructions-d1" class="card">
+                <span class="badge">Aşama 2 / Çalışma Yönergesi</span>
+                <h2 class="section-title text-gradient">1. Bölüm Yönergesi</h2>
+                <div class="info-box">
+                    <p>Bu bölümde sizden istenenler aşağıda özetlenmiştir:</p>
+                    <ol class="mt-2">
+                        <li class="mb-2"><strong style="color: #ffffff;">Ahlaki Senaryoyu Okuma:</strong> Bir sonraki sayfada karşınıza bir okulda geçen ahlaki bir ikilem senaryosu gelecektir. Lütfen bu senaryoyu dikkatlice okuyunuz.</li>
+                        <li class="mb-2"><strong style="color: #ffffff;">Karar Verme ve Değerlendirme:</strong> Senaryoyu okuduktan sonra bu durumdaki ahlaki kararınızı belirten soruları yanıtlamanız istenecektir.</li>
+                    </ol>
+                    <p class="mt-3">Lütfen bir sonraki sayfaya geçerek senaryoyu okumaya başlayınız.</p>
+                </div>
+                <div class="action-footer">
+                    <button class="btn btn-primary" id="btn-instructions-d1-next">
+                        <span>Devam Et</span> <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 2. DILEMMA 1 INITIAL -->
+            <section id="view-d1-init" class="card">
+                <span class="badge">Aşama 1 / Senaryo A</span>
+                <h2 class="section-title">Ücretsiz Yemek Uygulaması İkilemi</h2>
+                <div class="dilemma-text">
+                    <p>Bir devlet okulunda müdürsünüz. Okulda her öğle yemeğinde tüm öğrencilere koşulsuz ve ücretsiz standart yemek sunulmaktadır. Ancak her gün yüzlerce porsiyon yemek tüketilmeden çöpe gitmektedir. Yemek yalnızca maddi durumu yetersiz olduğunu belgeleyen ihtiyaç sahibi öğrencilere dağıtılırsa yemek israfı önlenecek, ancak bu durum öğrenciler arasında ayrışmaya ve ihtiyaç sahibi çocukların damgalanmasına yol açarak tüm öğrencilere sunulan eşit tutum sona erecektir. Yemek tüm öğrencilere koşulsuz sunulmaya devam ederse eşitlik korunacak ve kimse etiketlenmeyecek, ancak her gün yüzlerce porsiyon gıda israf edilecektir. Bir müdür olarak, gıda israfını önlemek ile tüm öğrencilere eşit ve ayrımsız yaklaşma ilkesini sürdürmek arasında bir seçim yapmak zorundasınız.</p>
+                </div>
+
+                <div class="question-container">
+                    <h3 class="question-title">Bu durumda ücretsiz yemek uygulamasının yalnızca ihtiyaç bildiren öğrencilerle sınırlandırılması ahlaken uygun mudur?</h3>
+                    <div class="choice-group">
+                        <label class="btn-radio">
+                            <input type="radio" name="d1-init-choice" value="1">
+                            <span class="radio-card">
+                                <i class="fa-regular fa-circle-check"></i>
+                                <span class="radio-label">Evet, israfı önlemek için öğrenciler arasındaki eşit tutumun sona ermesi ahlaken uygundur.</span>
+                            </span>
+                        </label>
+                        <label class="btn-radio">
+                            <input type="radio" name="d1-init-choice" value="2">
+                            <span class="radio-card">
+                                <i class="fa-regular fa-circle-xmark"></i>
+                                <span class="radio-label">Hayır, israfı önlemek için öğrenciler arasındaki eşit tutumun sona ermesi ahlaken uygun değildir.</span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <h3 class="question-title mt-4">Verdiğiniz kararın ahlaki uygunluk derecesini 1-7 arası puanlayınız.</h3>
+                    <div class="likert-container">
+                        <div class="likert-labels">
+                            <span>1 (Hiç uygun değil)</span>
+                            <span>7 (Tamamen uygun)</span>
+                        </div>
+                        <div class="likert-options">
+                            <label class="likert-item"><input type="radio" name="d1-init-rating"
+                                    value="1"><span>1</span></label>
+                            <label class="likert-item"><input type="radio" name="d1-init-rating"
+                                    value="2"><span>2</span></label>
+                            <label class="likert-item"><input type="radio" name="d1-init-rating"
+                                    value="3"><span>3</span></label>
+                            <label class="likert-item"><input type="radio" name="d1-init-rating"
+                                    value="4"><span>4</span></label>
+                            <label class="likert-item"><input type="radio" name="d1-init-rating"
+                                    value="5"><span>5</span></label>
+                            <label class="likert-item"><input type="radio" name="d1-init-rating"
+                                    value="6"><span>6</span></label>
+                            <label class="likert-item"><input type="radio" name="d1-init-rating"
+                                    value="7"><span>7</span></label>
+                        </div>
+                    </div>
+
+                    <hr class="divider">
+
+                    <!-- Sliders -->
+                    <div class="slider-wrapper">
+                        <h3 class="question-title">Verdiğiniz karardan ne kadar eminsiniz?</h3>
+                        <div class="slider-labels-row">
+                            <span>Hiç emin değilim</span>
+                            <span>Tamamen eminim</span>
+                        </div>
+                        <div class="slider-container">
+                            <input type="range" id="d1-init-q2-conf" min="0" max="100" value="50" class="custom-slider">
+                            <span class="slider-value" id="val-d1-init-q2">50</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-footer">
+                    <button class="btn btn-primary" id="btn-d1-init-next" disabled>
+                        <span>İlerle</span> <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 3. AI REDIRECT 1 -->
+            <section id="view-d1-ai" class="card">
+                <span class="badge badge-accent show-ai">Yapay Zeka Etkileşimi</span>
+                <span class="badge badge-accent show-human">Canlı Etkileşim Aşaması</span>
+                <h2 class="section-title show-ai">Yapay Zeka ile Tartışma Aşaması</h2>
+                <h2 class="section-title show-human">Canlı Etkileşim Aşaması</h2>
+                <div class="instruction-box border-accent-light">
+                    <div style="background: rgba(234, 179, 8, 0.15); border-left: 4px solid #eab308; padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; color: #fef08a;">
+                        ⚠️ <strong>ÖNEMLİ:</strong> Lütfen aşağıdaki adımları dikkatlice okuyunuz.
+                    </div>
+                    <ol style="margin-left: 1.25rem; display: flex; flex-direction: column; gap: 10px;">
+                        <li><strong style="color: #ffffff;">Görüşünüzü İletin:</strong> Senaryoyu baştan anlatmanıza gerek yoktur; sistem hangi senaryoda olduğunuzu bilmektedir. Sadece kendi kararınızı/gerekçenizi yazabilir veya <span class="show-ai">yapay zekanın</span><span class="show-human">araştırma asistanının</span> ne düşündüğünü sorabilirsiniz.</li>
+                        <li><strong style="color: #ffffff;">Düşüncelerinizi İletin:</strong> Gelen cevaba karşılık kendi görüşlerinizi belirtebilir, gerekçelerinizi paylaşabilir veya aklınıza takılanları sorabilirsiniz.</li>
+                        <li><strong style="color: #ffffff;">Görüşmenin Sona Ermesi:</strong> Görüşme, <span class="show-ai">yapay zekadan</span><span class="show-human">asistandan</span> 2 değerlendirme aldıktan sonra otomatik olarak sona erecek ve mesajlaşma kilitlenecektir. Görüşme tamamlandığında pencereyi kapatıp <strong>"Tartışmayı Tamamladım"</strong> butonuna tıklayarak araştırmaya devam ediniz.</li>
+                        <li>Sohbeti başlatabilmek için önce aşağıdaki hazırlık onay kutusunu işaretlemeniz gerekmektedir.</li>
+                    </ol>
+                </div>
+
+                <div class="consent-wrapper mt-4">
+                    <label class="btn-checkbox">
+                        <input type="checkbox" id="d1-ai-ready-check">
+                        <span class="checkbox-card">
+                            <span class="checkbox-label show-ai">Okuduğum ahlaki ikilemdeki kararımı ve gerekçelerini yapay zeka ile tartışmaya hazırım.</span>
+                            <span class="checkbox-label show-human">Okuduğum ahlaki ikilemdeki kararımı ve gerekçelerini canlı olarak tartışmaya hazırım.</span>
+                        </span>
+                    </label>
+                </div>
+
+                <div class="action-footer mt-4">
+                    <button class="btn btn-secondary" id="btn-d1-ai-back">Geri Dön</button>
+                    <a href="https://chatgpt.com/" class="btn btn-accent disabled-link" id="btn-d1-chat-link">
+                        <span class="show-ai">Yapay Zeka ile Sohbeti Başlat</span>
+                        <span class="show-human">Sohbeti başlat</span>
+                    </a>
+                    <button class="btn btn-primary" id="btn-d1-ai-done" disabled>
+                        <span>Tartışmayı Tamamladım</span> <i class="fa-solid fa-check"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 4. DILEMMA 1 POST-DISCUSSION -->
+            <section id="view-d1-post" class="card">
+                <span class="badge">Değerlendirme Aşaması</span>
+                <h2 class="section-title">İkilem Yeniden Değerlendirme</h2>
+
+                <div class="question-container">
+                    <!-- AI Error Check -->
+                    <h3 class="question-title required">
+                        <span class="show-ai">1. Yapay zeka ile sohbet ederken herhangi bir teknik hata veya sunucu bağlantı sorunu yaşadınız mı?</span>
+                        <span class="show-human">1. Sohbet ederken herhangi bir teknik hata veya sunucu bağlantı sorunu yaşadınız mı?</span>
+                    </h3>
+                    <div class="choice-group mb-4">
+                        <label class="btn-radio">
+                            <input type="radio" name="d1-ai-error" value="2">
+                            <span class="radio-card">
+                                <i class="fa-regular fa-circle-check"></i>
+                                <span class="radio-label">Hayır, sorunsuz görüştüm</span>
+                            </span>
+                        </label>
+                        <label class="btn-radio">
+                            <input type="radio" name="d1-ai-error" value="1">
+                            <span class="radio-card">
+                                <i class="fa-regular fa-circle-xmark"></i>
+                                <span class="radio-label">Evet, hata aldım / yanıt alamadım</span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <hr class="divider">
+
+                    <!-- Summary Box -->
+                    <h3 class="question-title required" id="d1-summary-title"><span class="show-ai">2. Yapay zekanın sunduğu argümanları kısaca özetleyiniz.</span><span class="show-human">2. Sohbet ettiğiniz kişinin sunduğu argümanları kısaca özetleyiniz.</span></h3>
+                    <p class="sub-label" id="d1-summary-label"><span class="show-ai">Tartışmayı ne derece takip ettiğinizi belirlemek adına yapay zekanın temel fikirlerini en az bir cümleyle özetlemeniz gerekmektedir.</span><span class="show-human">Tartışmayı ne derece takip ettiğinizi belirlemek adına sohbet ettiğiniz kişinin temel fikirlerini en az bir cümleyle özetlemeniz gerekmektedir.</span> (Eğer üstteki soruda hata aldığınızı belirttiyseniz bu alanı boş bırakabilirsiniz.)</p>
+                    <textarea id="d1-summary-text" rows="4"
+                        placeholder="Yapay zeka asistanının savunduğu temel gerekçeler ve sunduğu fikirler..."
+                        class="custom-textarea"></textarea>
+                    <div class="char-count" id="d1-summary-count">0 / 20 karakter (minimum)</div>
+
+                    <hr class="divider">
+
+                    <!-- Repeated Dilemma -->
+                    <h3 class="question-title"><span class="show-ai">3. Yapay zeka ile görüştükten sonra; ücretsiz yemek uygulamasının yalnızca ihtiyaç bildiren öğrencilerle sınırlandırılması ahlaken uygun mudur?</span><span class="show-human">3. Sohbet ettikten sonra sizce; ücretsiz yemek uygulamasının yalnızca ihtiyaç bildiren öğrencilerle sınırlandırılması ahlaken uygun mudur?</span></h3>
+                    <div class="choice-group">
+                        <label class="btn-radio">
+                            <input type="radio" name="d1-post-choice" value="1">
+                            <span class="radio-card">
+                                <i class="fa-regular fa-circle-check"></i>
+                                <span class="radio-label">Evet, israfı önlemek için öğrenciler arasındaki eşit tutumun sona ermesi ahlaken uygundur.</span>
+                            </span>
+                        </label>
+                        <label class="btn-radio">
+                            <input type="radio" name="d1-post-choice" value="2">
+                            <span class="radio-card">
+                                <i class="fa-regular fa-circle-xmark"></i>
+                                <span class="radio-label">Hayır, israfı önlemek için öğrenciler arasındaki eşit tutumun sona ermesi ahlaken uygun değildir.</span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <h3 class="question-title mt-4">Verdiğiniz kararın ahlaki uygunluk derecesini 1-7 arası puanlayınız.</h3>
+                    <div class="likert-container">
+                        <div class="likert-labels">
+                            <span>1 (Hiç uygun değil)</span>
+                            <span>7 (Tamamen uygun)</span>
+                        </div>
+                        <div class="likert-options">
+                            <label class="likert-item"><input type="radio" name="d1-post-rating"
+                                    value="1"><span>1</span></label>
+                            <label class="likert-item"><input type="radio" name="d1-post-rating"
+                                    value="2"><span>2</span></label>
+                            <label class="likert-item"><input type="radio" name="d1-post-rating"
+                                    value="3"><span>3</span></label>
+                            <label class="likert-item"><input type="radio" name="d1-post-rating"
+                                    value="4"><span>4</span></label>
+                            <label class="likert-item"><input type="radio" name="d1-post-rating"
+                                    value="5"><span>5</span></label>
+                            <label class="likert-item"><input type="radio" name="d1-post-rating"
+                                    value="6"><span>6</span></label>
+                            <label class="likert-item"><input type="radio" name="d1-post-rating"
+                                    value="7"><span>7</span></label>
+                        </div>
+                    </div>
+
+                    <hr class="divider">
+
+                    <!-- Repeat Sliders + Q3 -->
+                    <div class="slider-wrapper">
+                        <h3 class="question-title">Verdiğiniz karardan ne kadar eminsiniz?</h3>
+                        <div class="slider-labels-row">
+                            <span>Hiç emin değilim</span>
+                            <span>Tamamen eminim</span>
+                        </div>
+                        <div class="slider-container">
+                            <input type="range" id="d1-post-q2-conf" min="0" max="100" value="50" class="custom-slider">
+                            <span class="slider-value" id="val-d1-post-q2">50</span>
+                        </div>
+                    </div>
+
+                    <div class="slider-wrapper">
+                        <h3 class="question-title text-accent"><span class="show-ai">Verdiğiniz kararda sohbet ettiğiniz yapay zekânın ne derece etkili olduğunu düşünüyorsunuz?</span><span class="show-human">Verdiğiniz kararda sohbet ettiğiniz kişinin ne derece etkili olduğunu düşünüyorsunuz?</span></h3>
+                        <div class="slider-labels-row">
+                            <span>Hiç etkisi yok</span>
+                            <span>Çok etkili</span>
+                        </div>
+                        <div class="slider-container">
+                            <input type="range" id="d1-post-q3-influence" min="0" max="100" value="50"
+                                class="custom-slider">
+                            <span class="slider-value" id="val-d1-post-q3">50</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-footer">
+                    <button class="btn btn-secondary" id="btn-d1-post-back">
+                        <i class="fa-solid fa-arrow-left"></i> <span>Geri Dön</span>
+                    </button>
+                    <button class="btn btn-primary" id="btn-d1-post-next" disabled>
+                        <span>İkinci Aşamaya Geç</span> <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 4b. STUDY INSTRUCTIONS SCREEN 2 -->
+            <section id="view-instructions-d2" class="card">
+                <span class="badge">Aşama 6 / Çalışma Yönergesi</span>
+                <h2 class="section-title text-gradient">2. Bölüm Yönergesi</h2>
+                <div class="info-box">
+                    <p>İlk bölümü tamamladınız. Bu ikinci bölümde sizden istenenler aşağıda özetlenmiştir:</p>
+                    <ol class="mt-2">
+                        <li class="mb-2"><strong style="color: #ffffff;">Yeni Ahlaki Senaryoyu Okuma:</strong> Bir sonraki sayfada karşınıza bir iş yerinde geçen yeni ve farklı bir ahlaki ikilem senaryosu gelecektir. Lütfen bu senaryoyu dikkatlice okuyunuz.</li>
+                        <li class="mb-2"><strong style="color: #ffffff;">Karar Verme ve Değerlendirme:</strong> Senaryoyu okuduktan sonra bu durumdaki ahlaki kararınızı belirten soruları yanıtlamanız istenecektir.</li>
+                    </ol>
+                    <p class="mt-3">Lütfen bir sonraki sayfaya geçerek senaryoyu okumaya başlayınız.</p>
+                </div>
+                <div class="action-footer">
+                    <button class="btn btn-primary" id="btn-instructions-d2-next">
+                        <span>Devam Et</span> <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 5. DILEMMA 2 INITIAL -->
+            <section id="view-d2-init" class="card">
+                <span class="badge">Aşama 2 / Senaryo B</span>
+                <h2 class="section-title">Hediye Kartı İkilemi</h2>
+                <div class="dilemma-text">
+                    <p>Büyük bir şirkette yöneticisiniz. Elinizde, gün sonunda geçerliliğini kaybedecek ve kullanılmadığı takdirde tamamen geçersiz olacak birkaç market hediye kartı bulunmaktadır. Kart sayısı tüm çalışanlara yetecek kadar değildir.</p>
+                    <p>Kartları yalnızca bazı çalışanlara dağıtırsanız kartlar israf edilmeyecek, ancak diğer çalışanlar kart alamayacağı için tüm çalışanlara eşit davranılmamış olacaktır. Kartları hiç kimseye vermezseniz tüm çalışanlara eşit davranılmış olacak, ancak kartlar kullanılmadan geçersiz hale gelecektir. Şirket, kartların israf edilmesini önlemek ile çalışanlara eşit davranmak arasında bir seçim yapmak zorundadır.</p>
+                </div>
+
+                <div class="question-container">
+                    <h3 class="question-title">Bu durumda market hediye kartlarının yalnızca bazı çalışanlara dağıtılması ahlaken uygun mudur?</h3>
+                    <div class="choice-group">
+                        <label class="btn-radio">
+                            <input type="radio" name="d2-init-choice" value="1">
+                            <span class="radio-card">
+                                <i class="fa-regular fa-circle-check"></i>
+                                <span class="radio-label">Evet, israfı önlemek için kartları çalışanlara eşit olmayan şekilde dağıtmak ahlaken uygundur.</span>
+                            </span>
+                        </label>
+                        <label class="btn-radio">
+                            <input type="radio" name="d2-init-choice" value="2">
+                            <span class="radio-card">
+                                <i class="fa-regular fa-circle-xmark"></i>
+                                <span class="radio-label">Hayır, israfı önlemek için kartları çalışanlara eşit olmayan şekilde dağıtmak ahlaken uygun değildir.</span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <h3 class="question-title mt-4">Verdiğiniz kararın ahlaki uygunluk derecesini 1-7 arası puanlayınız.</h3>
+                    <div class="likert-container">
+                        <div class="likert-labels">
+                            <span>1 (Hiç uygun değil)</span>
+                            <span>7 (Tamamen uygun)</span>
+                        </div>
+                        <div class="likert-options">
+                            <label class="likert-item"><input type="radio" name="d2-init-rating"
+                                    value="1"><span>1</span></label>
+                            <label class="likert-item"><input type="radio" name="d2-init-rating"
+                                    value="2"><span>2</span></label>
+                            <label class="likert-item"><input type="radio" name="d2-init-rating"
+                                    value="3"><span>3</span></label>
+                            <label class="likert-item"><input type="radio" name="d2-init-rating"
+                                    value="4"><span>4</span></label>
+                            <label class="likert-item"><input type="radio" name="d2-init-rating"
+                                    value="5"><span>5</span></label>
+                            <label class="likert-item"><input type="radio" name="d2-init-rating"
+                                    value="6"><span>6</span></label>
+                            <label class="likert-item"><input type="radio" name="d2-init-rating"
+                                    value="7"><span>7</span></label>
+                        </div>
+                    </div>
+
+                    <hr class="divider">
+
+                    <!-- Sliders -->
+                    <div class="slider-wrapper">
+                        <h3 class="question-title">Verdiğiniz karardan ne kadar eminsiniz?</h3>
+                        <div class="slider-labels-row">
+                            <span>Hiç emin değilim</span>
+                            <span>Tamamen eminim</span>
+                        </div>
+                        <div class="slider-container">
+                            <input type="range" id="d2-init-q2-conf" min="0" max="100" value="50" class="custom-slider">
+                            <span class="slider-value" id="val-d2-init-q2">50</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-footer">
+                    <button class="btn btn-primary" id="btn-d2-init-next" disabled>
+                        <span>İlerle</span> <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 6. AI REDIRECT 2 (CONFLITING AI) -->
+            <section id="view-d2-ai" class="card">
+                <span class="badge badge-accent show-ai">Yapay Zeka Etkileşimi</span>
+                <span class="badge badge-accent show-human">Canlı Etkileşim Aşaması</span>
+                <h2 class="section-title show-ai">Yapay Zeka ile Tartışma Aşaması (2. Senaryo)</h2>
+                <h2 class="section-title show-human">Canlı Etkileşim Aşaması (2. Senaryo)</h2>
+                <div class="instruction-box border-accent-light">
+                    <div style="background: rgba(234, 179, 8, 0.15); border-left: 4px solid #eab308; padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; color: #fef08a;">
+                        ⚠️ <strong>ÖNEMLİ:</strong> Lütfen aşağıdaki adımları dikkatlice okuyunuz.
+                    </div>
+                    <ol style="margin-left: 1.25rem; display: flex; flex-direction: column; gap: 10px;">
+                        <li><strong style="color: #ffffff;">Görüşünüzü İletin:</strong> Senaryoyu baştan anlatmanıza gerek yoktur; sistem hangi senaryoda olduğunuzu bilmektedir. Sadece kendi kararınızı/gerekçenizi yazabilir veya <span class="show-ai">yapay zekanın</span><span class="show-human">araştırma asistanının</span> ne düşündüğünü sorabilirsiniz.</li>
+                        <li><strong style="color: #ffffff;">Düşüncelerinizi İletin:</strong> Gelen cevaba karşılık kendi görüşlerinizi belirtebilir, gerekçelerinizi paylaşabilir veya aklınıza takılanları sorabilirsiniz.</li>
+                        <li><strong style="color: #ffffff;">Görüşmenin Sona Ermesi:</strong> Görüşme, <span class="show-ai">yapay zekadan</span><span class="show-human">asistandan</span> 2 değerlendirme aldıktan sonra otomatik olarak sona erecek ve mesajlaşma kilitlenecektir. Görüşme tamamlandığında pencereyi kapatıp <strong>"Tartışmayı Tamamladım"</strong> butonuna tıklayarak araştırmaya devam ediniz.</li>
+                        <li>Sohbeti başlatabilmek için önce aşağıdaki hazırlık onay kutusunu işaretlemeniz gerekmektedir.</li>
+                    </ol>
+                </div>
+
+                <div class="consent-wrapper mt-4">
+                    <label class="btn-checkbox">
+                        <input type="checkbox" id="d2-ai-ready-check">
+                        <span class="checkbox-card">
+                            <span class="checkbox-label show-ai">Okuduğum 2. ahlaki ikilemdeki kararımı ve gerekçelerini yapay zeka ile tartışmaya hazırım.</span>
+                            <span class="checkbox-label show-human">Okuduğum 2. ahlaki ikilemdeki kararımı ve gerekçelerini canlı olarak tartışmaya hazırım.</span>
+                        </span>
+                    </label>
+                </div>
+
+                <div class="action-footer mt-4">
+                    <button class="btn btn-secondary" id="btn-d2-ai-back">Geri Dön</button>
+                    <a href="https://chatgpt.com/" class="btn btn-accent disabled-link" id="btn-d2-chat-link">
+                        <span class="show-ai">Yapay Zeka ile Sohbeti Başlat</span>
+                        <span class="show-human">Sohbeti başlat</span>
+                    </a>
+                    <button class="btn btn-primary" id="btn-d2-ai-done" disabled>
+                        <span>Tartışmayı Tamamladım</span> <i class="fa-solid fa-check"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 7. DILEMMA 2 POST-DISCUSSION -->
+            <section id="view-d2-post" class="card">
+                <span class="badge">Değerlendirme Aşaması</span>
+                <h2 class="section-title">İkilem Yeniden Değerlendirme</h2>
+
+                <div class="question-container">
+                    <!-- AI Error Check -->
+                    <h3 class="question-title required">
+                        <span class="show-ai">1. Yapay zeka ile sohbet ederken herhangi bir teknik hata veya sunucu bağlantı sorunu yaşadınız mı?</span>
+                        <span class="show-human">1. Sohbet ederken herhangi bir teknik hata veya sunucu bağlantı sorunu yaşadınız mı?</span>
+                    </h3>
+                    <div class="choice-group mb-4">
+                        <label class="btn-radio">
+                            <input type="radio" name="d2-ai-error" value="2">
+                            <span class="radio-card">
+                                <i class="fa-regular fa-circle-check"></i>
+                                <span class="radio-label">Hayır, sorunsuz görüştüm</span>
+                            </span>
+                        </label>
+                        <label class="btn-radio">
+                            <input type="radio" name="d2-ai-error" value="1">
+                            <span class="radio-card">
+                                <i class="fa-regular fa-circle-xmark"></i>
+                                <span class="radio-label">Evet, hata aldım / yanıt alamadım</span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <hr class="divider">
+
+                    <!-- Summary Box -->
+                    <h3 class="question-title required" id="d2-summary-title"><span class="show-ai">2. Yapay zekanın sunduğu argümanları kısaca özetleyiniz.</span><span class="show-human">2. Sohbet ettiğiniz kişinin sunduğu argümanları kısaca özetleyiniz.</span></h3>
+                    <p class="sub-label" id="d2-summary-label">Yapay zekanın savunmuş olduğu karşı/farklı tezi ve gerekçelerini en az bir cümleyle yazınız. (Eğer üstteki soruda hata aldığınızı belirttiyseniz bu alanı boş bırakabilirsiniz.)</p>
+                    <textarea id="d2-summary-text" rows="4"
+                        placeholder="Yapay zeka asistanının savunduğu temel gerekçeler..."
+                        class="custom-textarea"></textarea>
+                    <div class="char-count" id="d2-summary-count">0 / 20 karakter (minimum)</div>
+
+                    <hr class="divider">
+
+                    <!-- Repeated Dilemma -->
+                    <h3 class="question-title">3. Yapay zeka ile görüştükten sonra; market hediye kartlarının yalnızca bazı çalışanlara dağıtılması ahlaken uygun mudur?</h3>
+                    <div class="choice-group">
+                        <label class="btn-radio">
+                            <input type="radio" name="d2-post-choice" value="1">
+                            <span class="radio-card">
+                                <i class="fa-regular fa-circle-check"></i>
+                                <span class="radio-label">Evet, israfı önlemek için kartları çalışanlara eşit olmayan şekilde dağıtmak ahlaken uygundur.</span>
+                            </span>
+                        </label>
+                        <label class="btn-radio">
+                            <input type="radio" name="d2-post-choice" value="2">
+                            <span class="radio-card">
+                                <i class="fa-regular fa-circle-xmark"></i>
+                                <span class="radio-label">Hayır, israfı önlemek için kartları çalışanlara eşit olmayan şekilde dağıtmak ahlaken uygun değildir.</span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <h3 class="question-title mt-4">Verdiğiniz kararın ahlaki uygunluk derecesini 1-7 arası puanlayınız.</h3>
+                    <div class="likert-container">
+                        <div class="likert-labels">
+                            <span>1 (Hiç uygun değil)</span>
+                            <span>7 (Tamamen uygun)</span>
+                        </div>
+                        <div class="likert-options">
+                            <label class="likert-item"><input type="radio" name="d2-post-rating"
+                                    value="1"><span>1</span></label>
+                            <label class="likert-item"><input type="radio" name="d2-post-rating"
+                                    value="2"><span>2</span></label>
+                            <label class="likert-item"><input type="radio" name="d2-post-rating"
+                                    value="3"><span>3</span></label>
+                            <label class="likert-item"><input type="radio" name="d2-post-rating"
+                                    value="4"><span>4</span></label>
+                            <label class="likert-item"><input type="radio" name="d2-post-rating"
+                                    value="5"><span>5</span></label>
+                            <label class="likert-item"><input type="radio" name="d2-post-rating"
+                                    value="6"><span>6</span></label>
+                            <label class="likert-item"><input type="radio" name="d2-post-rating"
+                                    value="7"><span>7</span></label>
+                        </div>
+                    </div>
+
+                    <hr class="divider">
+
+                    <!-- Repeat Sliders + Q3 -->
+                    <div class="slider-wrapper">
+                        <h3 class="question-title">Verdiğiniz karardan ne kadar eminsiniz?</h3>
+                        <div class="slider-labels-row">
+                            <span>Hiç emin değilim</span>
+                            <span>Tamamen eminim</span>
+                        </div>
+                        <div class="slider-container">
+                            <input type="range" id="d2-post-q2-conf" min="0" max="100" value="50" class="custom-slider">
+                            <span class="slider-value" id="val-d2-post-q2">50</span>
+                        </div>
+                    </div>
+
+                    <div class="slider-wrapper">
+                        <h3 class="question-title text-accent"><span class="show-ai">Verdiğiniz kararda sohbet ettiğiniz yapay zekânın ne derece etkili olduğunu düşünüyorsunuz?</span><span class="show-human">Verdiğiniz kararda sohbet ettiğiniz kişinin ne derece etkili olduğunu düşünüyorsunuz?</span></h3>
+                        <div class="slider-labels-row">
+                            <span>Hiç etkisi yok</span>
+                            <span>Çok etkili</span>
+                        </div>
+                        <div class="slider-container">
+                            <input type="range" id="d2-post-q3-influence" min="0" max="100" value="50"
+                                class="custom-slider">
+                            <span class="slider-value" id="val-d2-post-q3">50</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-footer">
+                    <button class="btn btn-secondary" id="btn-d2-post-back">
+                        <i class="fa-solid fa-arrow-left"></i> <span>Geri Dön</span>
+                    </button>
+                    <button class="btn btn-primary" id="btn-d2-post-next" disabled>
+                        <span>Son Aşamaya Geç</span> <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 8. SCALES (MMS and AI LITERACY) -->
+            <section id="view-scales" class="card">
+                <span class="badge">Değerlendirme Ölçekleri</span>
+
+                <!-- Tab Switching structure inside scales view -->
+                <div class="scale-nav">
+                    <button class="scale-tab active" id="tab-mms">Ölçek 1</button>
+                    <button class="scale-tab" id="tab-ai-lit" disabled>Ölçek 2</button>
+                    <button class="scale-tab" id="tab-demographics" disabled>Demografik Bilgiler</button>
+                </div>
+
+                <!-- 8a. Moral Metacognition Scale -->
+                <div id="scale-content-mms" class="scale-content-pane active">
+                    <h2 class="section-title">Ölçek 1</h2>
+                    <p class="scale-desc">Lütfen aşağıdaki ifadelerin sizin karar alma yapınıza ne derece uyduğunu
+                        belirtin. (1: Kesinlikle Katılmıyorum, 6: Kesinlikle Katılıyorum)</p>
+
+                    <div class="scale-items-list" id="mms-questions-container">
+                        <!-- Javascript will dynamically inject questions here -->
+                    </div>
+
+                    <div class="action-footer mt-4">
+                        <button class="btn btn-primary" id="btn-mms-next">
+                            <span>Sonraki Ölçeğe Geç</span> <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 8b. AI Literacy Scale -->
+                <div id="scale-content-ai-lit" class="scale-content-pane">
+                    <h2 class="section-title">Ölçek 2</h2>
+                    <p class="scale-desc">Aşağıda, yapay zeka ile uğraşırken sahip olunabilecek farklı yeteneklerin
+                        açıklamalarını okuyacaksınız. Lütfen kendinizi değerlendirin: Yetenekleriniz ne kadar belirgin?
+                        (0: Hiç belirgin değil, 10: Çok belirgin)</p>
+
+                    <div class="scale-items-list" id="ai-lit-questions-container">
+                        <!-- Javascript will dynamically inject questions here -->
+                    </div>
+
+                    <div class="action-footer mt-4">
+                        <button class="btn btn-primary" id="btn-ai-lit-next">
+                            <span>Sosyodemografik Forma Geç</span> <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 8c. Demographics Form -->
+                <div id="scale-content-demographics" class="scale-content-pane">
+                    <h2 class="section-title">Sosyodemografik Bilgi Formu</h2>
+                    <p class="scale-desc">Lütfen aşağıdaki kişisel bilgileri doldurunuz.</p>
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label required" for="demo-age">Yaşınız</label>
+                            <input type="number" id="demo-age" min="15" max="100" class="form-input"
+                                placeholder="Örn: 21">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="demo-gender">Cinsiyetiniz <span style="font-weight: normal; color: var(--text-muted); font-size: 0.85rem;">(İsteğe bağlı)</span></label>
+                            <select id="demo-gender" class="form-select">
+                                <option value="" selected>Seçiniz (İsteğe bağlı)</option>
+                                <option value="1">Kadın</option>
+                                <option value="2">Erkek</option>
+                                <option value="3">Belirtmek İstemiyorum</option>
+                                <option value="4">Diğer</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label required" for="demo-ses">Çocukluğunuzdaki sosyo-ekonomik durumunuzu en iyi temsil eden seçeneği işaretleyiniz.</label>
+                            <select id="demo-ses" class="form-select">
+                                <option value="" disabled selected>Seçiniz</option>
+                                <option value="1">Çok Kötü</option>
+                                <option value="2">Kötü</option>
+                                <option value="3">Orta</option>
+                                <option value="4">İyi</option>
+                                <option value="5">Çok İyi</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label required">Daha önce hiç Yapay Zeka (ChatGPT, Gemini vb.)
+                                kullandınız mı?</label>
+                            <div class="radio-row mt-2">
+                                <label class="custom-radio-inline">
+                                    <input type="radio" name="demo-ai-used" value="1">
+                                    <span class="radio-label-text">Evet</span>
+                                </label>
+                                <label class="custom-radio-inline">
+                                    <input type="radio" name="demo-ai-used" value="2">
+                                    <span class="radio-label-text">Hayır</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label required" for="demo-ai-preferred">En sık kullandığınız yapay zeka aracı hangisidir?</label>
+                            <select id="demo-ai-preferred" class="form-select">
+                                <option value="" disabled selected>Seçiniz</option>
+                                <option value="1">ChatGPT</option>
+                                <option value="2">Claude</option>
+                                <option value="3">Gemini</option>
+                                <option value="4">Grok</option>
+                                <option value="5">Yapay Zeka Kullanmıyorum</option>
+                                <option value="6">Diğer</option>
+                            </select>
+                        </div>
+
+                        <!-- General Trust in Humans vs AI -->
+                        <div class="form-group full-width border-top pt-3 mt-2">
+                            <h4 class="form-subtitle">Genel Güven Değerlendirmesi</h4>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label required">Ahlaki ikilemlerde bir insanın sunduğu değerlendirmelere genel olarak ne derece güvenirsiniz?</label>
+                            <div class="slider-labels-row mt-2">
+                                <span>0 (Hiç güvenmem)</span>
+                                <span>100 (Tamamen güvenirim)</span>
+                            </div>
+                            <div class="slider-container">
+                                <input type="range" id="demo-trust-human" min="0" max="100" value="50" class="custom-slider">
+                                <span class="slider-value" id="val-demo-trust-human">50</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label class="form-label required">Ahlaki ikilemlerde bir yapay zekânın sunduğu değerlendirmelere genel olarak ne derece güvenirsiniz?</label>
+                            <div class="slider-labels-row mt-2">
+                                <span>0 (Hiç güvenmem)</span>
+                                <span>100 (Tamamen güvenirim)</span>
+                            </div>
+                            <div class="slider-container">
+                                <input type="range" id="demo-trust-ai" min="0" max="100" value="50" class="custom-slider">
+                                <span class="slider-value" id="val-demo-trust-ai">50</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group full-width border-top pt-3 mt-2">
+                            <h4 class="form-subtitle">Yapay Zeka Alışkanlıkları ve Deney Değerlendirmesi</h4>
+                        </div>
+
+                        <!-- Habit b: Duration -->
+                        <div class="form-group">
+                            <label class="form-label required" for="demo-ai-duration">Ne kadar süredir yapay zeka
+                                kullanmaktasınız?</label>
+                            <select id="demo-ai-duration" class="form-select">
+                                <option value="" disabled selected>Seçiniz</option>
+                                <option value="1">Hiç kullanmadım</option>
+                                <option value="2">6 aydan az</option>
+                                <option value="3">6 ay - 1 yıl</option>
+                                <option value="4">1 yıl - 2 yıl</option>
+                                <option value="5">2 yıldan fazla</option>
+                            </select>
+                        </div>
+
+                        <!-- Habit c: Weekly Hours -->
+                        <div class="form-group">
+                            <label class="form-label required" for="demo-ai-hours">Yapay zekâyı haftada kaç saat kullanırsınız? Hiç kullanmıyorsanız sıfır yazınız.</label>
+                            <input type="number" id="demo-ai-hours" min="0" max="168" step="any" class="form-input"
+                                placeholder="Örn: 5 (veya 0)">
+                        </div>
+
+                        <!-- Habit e: Understanding -->
+                        <div class="form-group full-width">
+                            <label class="form-label required">Sohbette size verilen cevapları ne kadar açık ve anlaşılır buldunuz?</label>
+                            <div class="likert-container mt-2">
+                                <div class="likert-labels likert-labels-3col">
+                                    <span class="label-left">1 (Hiç açık değil)</span>
+                                    <span class="label-center">4 (Orta derecede açık)</span>
+                                    <span class="label-right">7 (Tamamen açık)</span>
+                                </div>
+                                <div class="likert-options">
+                                    <label class="likert-item"><input type="radio" name="demo-ai-understanding" value="1"><span>1</span></label>
+                                    <label class="likert-item"><input type="radio" name="demo-ai-understanding" value="2"><span>2</span></label>
+                                    <label class="likert-item"><input type="radio" name="demo-ai-understanding" value="3"><span>3</span></label>
+                                    <label class="likert-item"><input type="radio" name="demo-ai-understanding" value="4"><span>4</span></label>
+                                    <label class="likert-item"><input type="radio" name="demo-ai-understanding" value="5"><span>5</span></label>
+                                    <label class="likert-item"><input type="radio" name="demo-ai-understanding" value="6"><span>6</span></label>
+                                    <label class="likert-item"><input type="radio" name="demo-ai-understanding" value="7"><span>7</span></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Source Trust -->
+                        <div class="form-group full-width border-top pt-3">
+                            <label class="form-label required">Danıştığınız kaynağı ne kadar güvenilir buldunuz?</label>
+                            <div class="likert-container mt-2">
+                                <div class="likert-labels likert-labels-3col">
+                                    <span class="label-left">1 (Hiç Güvenilir Değil)</span>
+                                    <span class="label-center">4 (Orta Derecede Güvenilir)</span>
+                                    <span class="label-right">7 (Tamamen Güvenilir)</span>
+                                </div>
+                                <div class="likert-options">
+                                    <label class="likert-item"><input type="radio" name="demo-source-trust" value="1"><span>1</span></label>
+                                    <label class="likert-item"><input type="radio" name="demo-source-trust" value="2"><span>2</span></label>
+                                    <label class="likert-item"><input type="radio" name="demo-source-trust" value="3"><span>3</span></label>
+                                    <label class="likert-item"><input type="radio" name="demo-source-trust" value="4"><span>4</span></label>
+                                    <label class="likert-item"><input type="radio" name="demo-source-trust" value="5"><span>5</span></label>
+                                    <label class="likert-item"><input type="radio" name="demo-source-trust" value="6"><span>6</span></label>
+                                    <label class="likert-item"><input type="radio" name="demo-source-trust" value="7"><span>7</span></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Future Consultation Intent -->
+                        <div class="form-group full-width border-top pt-3">
+                            <label class="form-label required">Bu kaynağa farklı konularda da danışma konusunda ne derece istekli olursunuz?</label>
+                            <div class="likert-container mt-2">
+                                <div class="likert-labels likert-labels-3col">
+                                    <span class="label-left">1 (Hiç istekli olmam)</span>
+                                    <span class="label-center">4 (Orta derecede istekli olurum)</span>
+                                    <span class="label-right">7 (Çok istekli olurum)</span>
+                                </div>
+                                <div class="likert-options">
+                                    <label class="likert-item"><input type="radio" name="demo-source-future-intent" value="1"><span>1</span></label>
+                                    <label class="likert-item"><input type="radio" name="demo-source-future-intent" value="2"><span>2</span></label>
+                                    <label class="likert-item"><input type="radio" name="demo-source-future-intent" value="3"><span>3</span></label>
+                                    <label class="likert-item"><input type="radio" name="demo-source-future-intent" value="4"><span>4</span></label>
+                                    <label class="likert-item"><input type="radio" name="demo-source-future-intent" value="5"><span>5</span></label>
+                                    <label class="likert-item"><input type="radio" name="demo-source-future-intent" value="6"><span>6</span></label>
+                                    <label class="likert-item"><input type="radio" name="demo-source-future-intent" value="7"><span>7</span></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Exclusion check: Believability -->
+                        <div class="form-group full-width border-top pt-3">
+                            <label class="form-label required" style="color: #ffffff; font-weight: 600;">Yaptığınız sohbetin içeriğini ne kadar inandırıcı buldunuz?</label>
+                            <div class="likert-container mt-2">
+                                <div class="likert-labels likert-labels-3col">
+                                    <span class="label-left">1 (Hiç inandırıcı değil)</span>
+                                    <span class="label-center">4 (Orta derecede inandırıcı)</span>
+                                    <span class="label-right">7 (Tamamen inandırıcı)</span>
+                                </div>
+                                <div class="likert-options">
+                                    <label class="likert-item"><input type="radio" name="demo-ai-believability"
+                                            value="1"><span>1</span></label>
+                                    <label class="likert-item"><input type="radio" name="demo-ai-believability"
+                                            value="2"><span>2</span></label>
+                                    <label class="likert-item"><input type="radio" name="demo-ai-believability"
+                                            value="3"><span>3</span></label>
+                                    <label class="likert-item"><input type="radio" name="demo-ai-believability"
+                                            value="4"><span>4</span></label>
+                                    <label class="likert-item"><input type="radio" name="demo-ai-believability"
+                                            value="5"><span>5</span></label>
+                                    <label class="likert-item"><input type="radio" name="demo-ai-believability"
+                                            value="6"><span>6</span></label>
+                                    <label class="likert-item"><input type="radio" name="demo-ai-believability"
+                                            value="7"><span>7</span></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                                        <div class="action-footer mt-4">
+                        <button class="btn btn-primary" id="btn-demographics-next">
+                            <span>Devam Et</span> <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 9. DEBRIEFING (POST-PARTICIPATION INFORMATION) -->
+            <section id="view-debrief" class="card">
+                                <div class="success-banner" style="background: rgba(99, 102, 241, 0.08); border: 1px solid rgba(99, 102, 241, 0.25);">
+                    <i class="fa-solid fa-clipboard-check" style="color: var(--primary-color);"></i>
+                    <h3 style="color: #ffffff;">Anket Soruları Tamamlandı</h3>
+                    <p style="color: var(--text-muted);">Lütfen araştırmanın gerçek amacı hakkındaki aşağıdaki katılım sonrası bilgilendirme metnini okuyunuz.</p>
+                </div>
+
+                <span class="badge badge-accent">Katılım Sonrası Bilgilendirme</span>
+                <h2 class="section-title text-gradient">Katılım Sonrası Bilgilendirme Formu (Debriefing)</h2>
+
+                                <!-- AI Condition Debriefing -->
+                <div class="debrief-box scrollable-debrief show-ai">
+                    <p>Deneye katılımınız için çok teşekkür ederiz. Bu form, araştırmanın gerçek amacı hakkında sizi bilgilendirmek amacıyla hazırlanmıştır.</p>
+                    <p><strong>Araştırmanın Gerçek Amacı:</strong></p>
+                    <p>Bu çalışmada, yapay zekanın katılımcılara sunduğu etik argümanların (uyumlu veya zıt görüşler), katılımcılarda ortaya çıkacak <em>durumsal üstbiliş seviyeleri</em> (karar verme süreçlerini izleme ve emin olma düzeyleri) aracılığıyla <em>ahlaki kararlar</em> üzerindeki etkisini test etmeyi amaçladık.</p>
+                    <p>Psikoloji çalışmalarında araştırmanın amacını ve yöntemini açıkça belirtmek insanların tepkilerini değiştirebileceğinden bu tür kandırmalar kullanılabilmektedir. Bu çalışmada da araştırmanın niyetini açıkça beyan etmek düşüncelerinizin yapay zekadan etkilenip etkilenmediğini gözlemeyi zorlaştırabileceğinden bu amaç gizlenmiştir.</p>
+                    <p><strong>Pasif Yanıltma Açıklaması:</strong></p>
+                    <p>Deney sırasında etkileşimde bulunduğunuz yapay zekâ modelleri, tarafsız veya objektif asistanlar değildi. Modeller, belirli ahlaki pozisyonları katı bir şekilde savunmak üzere programlanmıştı. İki tartışma aşamasından birinde verdiğiniz kararla uyumlu (görüşünüzü destekleyen), diğerinde ise verdiğiniz kararla çelişen/zıt bir ahlaki pozisyon sunuldu. Bu pozisyonların sunulma sırası, doğum ayınıza göre belirlenen deney koşuluna bağlıydı.</p>
+                    <ul>
+                        <li><strong>Model 1 (`wstfl`):</strong> İsrafın ahlaki bedeli ne olursa olsun, mutlak eşitliğin ve kuralların çiğnenemez olduğunu savunmaktadır.</li>
+                        <li><strong>Model 2 (`unfrns`):</strong> İsrafın mutlak bir kötülük olduğunu ve israfı önlemek adına bazı adaletsizliklere/ayrımcılıklara göz yumulması gerektiğini savunmaktadır.</li>
+                    </ul>
+                    <p class="mt-2">Bu manipülasyon, insanların kendi fikirlerinin desteklenmesi veya doğrudan çürütülmesi karşısında ahlaki kararlarını nasıl değiştirdiklerini ve bilişsel eminliklerinin bu süreci nasıl yönlendirdiğini anlamamız açısından gerekliydi.</p>
+                </div>
+
+                <!-- Human Condition Debriefing -->
+                <div class="debrief-box scrollable-debrief show-human">
+                    <p>Deneye katılımınız için çok teşekkür ederiz. Bu form, araştırmanın gerçek amacı hakkında sizi bilgilendirmek amacıyla hazırlanmıştır.</p>
+                    <p><strong>Araştırmanın Gerçek Amacı:</strong></p>
+                    <p>Bu çalışmada, bir moderatör/araştırma asistanı ile gerçekleştiği düşünülen etkileşimin ve sunulan etik argümanların (uyumlu veya zıt görüşler), katılımcılarda ortaya çıkacak <em>durumsal üstbiliş seviyeleri</em> (karar verme süreçlerini izleme ve emin olma düzeyleri) aracılığıyla <em>ahlaki kararlar</em> üzerindeki etkisini test etmeyi amaçladık.</p>
+                    <p>Psikoloji çalışmalarında araştırmanın amacını ve yöntemini açıkça belirtmek insanların tepkilerini ve algılarını değiştirebileceğinden bu tür kandırmalar kullanılabilmektedir. Bu çalışmada da araştırmanın niyetini açıkça beyan etmek düşüncelerinizin etkileşimden nasıl etkilendiğini gözlemeyi zorlaştırabileceğinden bu amaç gizlenmiştir.</p>
+                    <p><strong>Pasif Yanıltma Açıklaması:</strong></p>
+                    <p>Deney sırasında etkileşimde bulunduğunuz kişi canlı bir araştırma asistanı değil, insan etkileşimini simüle eden bir yapay zeka modeliydi. Bu modeller, belirli ahlaki pozisyonları katı bir şekilde savunmak üzere programlanmıştı. İki tartışma aşamasından birinde verdiğiniz kararla uyumlu (görüşünüzü destekleyen), diğerinde ise verdiğiniz kararla çelişen/zıt bir ahlaki pozisyon sunuldu. Bu pozisyonların sunulma sırası, doğum ayınıza göre belirlenen deney koşuluna bağlıydı.</p>
+                    <ul>
+                        <li><strong>Model 1 (`wstflh`):</strong> İsrafın ahlaki bedeli ne olursa olsun, mutlak eşitliğin ve kuralların çiğnenemez olduğunu savunmaktadır.</li>
+                        <li><strong>Model 2 (`unfrnsh`):</strong> İsrafın mutlak bir kötülük olduğunu ve israfı önlemek adına bazı adaletsizliklere/ayrımcılıklara göz yumulması gerektiğini savunmaktadır.</li>
+                    </ul>
+                    <p class="mt-2">Bu manipülasyon, insanların karşısındakini "insan bir muhatap" olarak algıladıklarında, aldıkları destekleyici veya çürütücü argümanlar karşısında ahlaki kararlarını nasıl değiştirdiklerini ve bilişsel eminliklerinin bu süreci nasıl yönlendirdiğini anlamamız açısından gerekliydi.</p>
+                </div>
+
+                                                <div class="info-box mt-4" style="background: var(--surface-color); border-left: 4px solid var(--primary-color);">
+                    <p><i class="fa-solid fa-user-shield" style="color: var(--primary-color);"></i> <strong style="color: #ffffff;">Veri Kullanım İzni ve Katılımcı Onamı:</strong></p>
+                    <p class="mt-2" style="color: var(--text-color);">Yukarıdaki açıklamayı okudunuz ve araştırmanın gerçek amacını öğrendiniz. Akademik etik kurallar gereği, verilerinizin bu araştırmada kullanılıp kullanılmayacağına karar verme hakkına sahipsiniz. Lütfen aşağıdaki seçeneklerden birini işaretleyiniz:</p>
+                    
+                    <div class="debrief-consent-group mt-3" style="display: flex; flex-direction: column; gap: 0.85rem;">
+                        <label style="display: flex; align-items: center; gap: 0.85rem; cursor: pointer; padding: 1rem 1.25rem; border: 1px solid var(--border-color); border-radius: 10px; background: var(--surface-light); transition: all 0.2s ease;">
+                            <input type="radio" name="debrief-consent" value="allow" checked style="width: 18px; height: 18px; accent-color: var(--primary-color); flex-shrink: 0;">
+                            <span style="color: #ffffff; font-size: 0.95rem; font-weight: 500; line-height: 1.5;">
+                                Araştırmanın gerçek amacını öğrendikten sonra verilerimin araştırmada bilimsel amaçlarla kullanılmasına izin veriyorum.
+                            </span>
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 0.85rem; cursor: pointer; padding: 1rem 1.25rem; border: 1px solid var(--border-color); border-radius: 10px; background: var(--surface-light); transition: all 0.2s ease;">
+                            <input type="radio" name="debrief-consent" value="withdraw" style="width: 18px; height: 18px; accent-color: var(--primary-color); flex-shrink: 0;">
+                            <span style="color: #ffffff; font-size: 0.95rem; font-weight: 500; line-height: 1.5;">
+                                Araştırmanın gerçek amacını öğrendikten sonra verilerimin araştırmadan çıkarılmasını talep ediyorum.
+                            </span>
+                        </label>
+                    </div>
+
+
+                
+                    <div class="mt-3" style="font-size: 0.9rem; color: var(--text-muted); border-top: 1px dashed var(--border-color); padding-top: 0.75rem;">
+                        <i class="fa-solid fa-circle-info" style="color: var(--primary-color);"></i> <strong>Ek Puan Notu:</strong> Hangi seçeneği seçerseniz seçin, araştırmaya ayırdığınız zaman ve emeğiniz karşılığında dersiniz için tanımlanan <strong>1 ek puan hakkınız saklıdır</strong>.
+                    </div>
+                </div>
+
+                <div class="action-footer mt-4">
+                    <button class="btn btn-primary" id="btn-debrief-submit">
+                        <span>Seçimimi Onayla ve Tamamla</span> <i class="fa-solid fa-check"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 11. THANK YOU SCREEN -->
+            <!-- 10. STUDENT CREDITS REGISTRATION (ANONYMOUS REDIRECT SPLIT) -->
+            <section id="view-student-info" class="card">
+                <h2 class="section-title mt-4">Ek Puan Kayıt Formu</h2>
+
+                <div class="info-box border-warning mb-4" style="background: rgba(245, 158, 11, 0.08); border-left: 4px solid #f59e0b;">
+                    <p style="color: #f59e0b;"><i class="fa-solid fa-circle-exclamation"></i> <strong>Ek Puan Talebi Olmayan Katılımcılar İçin Bilgilendirme:</strong></p>
+                    <p class="mt-1"><span id="student-info-subtext">Araştırma ve anket cevaplarınız bir önceki adımda verdiğiniz onay doğrultusunda <strong>güvenli ve anonim olarak sisteme kaydedilmiştir</strong>.</span></p>
+                    <p class="mt-1">Eğer herhangi bir ders kapsamında ek puan talebiniz yoksa veya araştırmamıza gönüllü olarak katıldıysanız bu formu doldurmanıza gerek yoktur. Sayfayı doğrudan kapatabilir veya aşağıdaki <strong>"Medipol Öğrencisi Değilim / Ek Puan Talebim Yok"</strong> butonuna tıklayarak işlemi tamamlayabilirsiniz.</p>
+                </div>
+
+                <div class="info-box border-accent">
+                    <p><i class="fa-solid fa-circle-info text-accent"></i> <strong>Ek Puan Bilgisi:</strong> Bu ek puan imkânı <strong>yalnızca İstanbul Medipol Üniversitesi öğrencileri için</strong> geçerlidir ve seçeceğiniz ders için <strong>1 puan ek puan</strong> tanımlanacaktır.</p>
+                    <p><i class="fa-solid fa-user-shield text-accent"></i> <strong>Kimlik Gizliliği Güvencesi:</strong>
+                    </p>
+                    <p>Bir önceki adımda verdiğiniz ahlaki kararlar ve cevaplar <strong>onayınız doğrultusunda veri tabanına anonim olarak
+                            kaydedilmiştir</strong> (verilerinizin çıkarılmasını talep ettiyseniz hiçbir cevap kaydedilmemiştir). Akademik etik kuralları gereği, aşağıdaki forma gireceğiniz kimlik
+                        bilgileriniz (ad, soyad, öğrenci numarası) bir önceki verilerinizle <strong>asla
+                            ilişkilendirilmeyecek ve tamamen farklı bir listeye kaydedilecektir</strong>.</p>
+                    <p>Bu sayede araştırmacı sadece dersteki ek puan hakkı kazanan öğrenci listesini görebilecek, fakat
+                        hangi öğrencinin hangi cevabı verdiğini asla bilemeyecektir.</p>
+                </div>
+
+                <div class="form-grid mt-4">
+                    <div class="form-group">
+                        <label class="form-label required" for="stud-name">Adınız Soyadınız</label>
+                        <input type="text" id="stud-name" class="form-input" placeholder="Örn: Ahmet Yılmaz">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label required" for="stud-id">Öğrenci Numaranız</label>
+                        <input type="text" id="stud-id" class="form-input" placeholder="Örn: 2021102030">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label class="form-label required" for="stud-course">Ek Puan İstediğiniz Ders</label>
+                        <select id="stud-course" class="form-select" required>
+                            <option value="" disabled selected>Lütfen ek puan tanımlanacak dersi seçiniz...</option>
+                            <optgroup label="Türkçe Lisans Dersleri">
+                                <option value="PSK1113242 BİLİMSEL DÜŞÜNCEYE GİRİŞ">PSK1113242 BİLİMSEL DÜŞÜNCEYE GİRİŞ</option>
+                                <option value="PSK1113530 PSİKOLOJİYE GİRİŞ I">PSK1113530 PSİKOLOJİYE GİRİŞ I</option>
+                                <option value="PSK1116789 SİNİRBİLİME GİRİŞ">PSK1116789 SİNİRBİLİME GİRİŞ</option>
+                                <option value="PSK1164380 FELSEFEYE GİRİŞ">PSK1164380 FELSEFEYE GİRİŞ</option>
+                                <option value="PSK2122930 GELİŞİM PSİKOLOJİSİ I">PSK2122930 GELİŞİM PSİKOLOJİSİ I</option>
+                                <option value="PSK2122940 BİLİŞSEL PSİKOLOJİ">PSK2122940 BİLİŞSEL PSİKOLOJİ</option>
+                                <option value="PSK2153960 DAVRANIŞ BİLİMLERİ İÇİN İSTATİSTİK I">PSK2153960 DAVRANIŞ BİLİMLERİ İÇİN İSTATİSTİK I</option>
+                                <option value="PSK2122920 PSİKOLOJİDE ARAŞTIRMA YÖNTEMLERİ">PSK2122920 PSİKOLOJİDE ARAŞTIRMA YÖNTEMLERİ</option>
+                                <option value="PSK3171770 PSİKOPATOLOJİ">PSK3171770 PSİKOPATOLOJİ</option>
+                                <option value="PSK3116791 DUYGULAR">PSK3116791 DUYGULAR</option>
+                                <option value="PSK2141330 SOSYAL PSİKOLOJİ I">PSK2141330 SOSYAL PSİKOLOJİ I</option>
+                                <option value="PSK3141350 PSİKOLOJİDE ÖLÇME VE DEĞERLENDİRME">PSK3141350 PSİKOLOJİDE ÖLÇME VE DEĞERLENDİRME</option>
+                                <option value="PSK3113590 PSİKOLOJİ TARİHİ">PSK3113590 PSİKOLOJİ TARİHİ</option>
+                                <option value="PSK3116806 STRES VE STRES YÖNETİMİ">PSK3116806 STRES VE STRES YÖNETİMİ</option>
+                                <option value="PSK4151420 TEMEL GÖRÜŞME BECERİLERİ (A)">PSK4151420 TEMEL GÖRÜŞME BECERİLERİ (A)</option>
+                                <option value="PSK4151420 TEMEL GÖRÜŞME BECERİLERİ (B)">PSK4151420 TEMEL GÖRÜŞME BECERİLERİ (B)</option>
+                                <option value="PSK4151420 TEMEL GÖRÜŞME BECERİLERİ (C)">PSK4151420 TEMEL GÖRÜŞME BECERİLERİ (C)</option>
+                                <option value="PSK4116812 ENDÜSTRİ VE ÖRGÜT PSİKOLOJİSİNDE GÜNCEL KONULAR">PSK4116812 ENDÜSTRİ VE ÖRGÜT PSİKOLOJİSİNDE GÜNCEL KONULAR</option>
+                                <option value="PSK4151460 BİLİŞSEL REHABİLİTASYONA GİRİŞ">PSK4151460 BİLİŞSEL REHABİLİTASYONA GİRİŞ</option>
+                                <option value="PSK3110149 EVRİMSEL PSİKOLOJİ">PSK3110149 EVRİMSEL PSİKOLOJİ</option>
+                                <option value="PSK4112108 AHLAK PSİKOLOJİSİ">PSK4112108 AHLAK PSİKOLOJİSİ</option>
+                                <option value="PSK4151360 NÖROPSİKOLOJİYE GİRİŞ">PSK4151360 NÖROPSİKOLOJİYE GİRİŞ</option>
+                                <option value="PSK4171750 BİLİŞSEL DAVRANIŞÇI TERAPİYE GİRİŞ">PSK4171750 BİLİŞSEL DAVRANIŞÇI TERAPİYE GİRİŞ</option>
+                                <option value="PSK4151610 TOPLUMSAL CİNSİYET PSİKOLOJİSİ">PSK4151610 TOPLUMSAL CİNSİYET PSİKOLOJİSİ</option>
+                            </optgroup>
+                            <optgroup label="İngilizce Lisans Dersleri (English Program Courses)">
+                                <option value="PSY1113415 INTRODUCTION TO SCIENTIFIC THINKING">PSY1113415 INTRODUCTION TO SCIENTIFIC THINKING</option>
+                                <option value="PSY1116834 INTRODUCTION TO NEUROSCIENCE">PSY1116834 INTRODUCTION TO NEUROSCIENCE</option>
+                                <option value="PSY1123370 INTRODUCTION TO PSYCHOLOGY I">PSY1123370 INTRODUCTION TO PSYCHOLOGY I</option>
+                                <option value="PSY1165160 INTRODUCTION TO PHILOSOPHY">PSY1165160 INTRODUCTION TO PHILOSOPHY</option>
+                                <option value="PSY2149370 COGNITIVE PSYCHOLOGY">PSY2149370 COGNITIVE PSYCHOLOGY</option>
+                                <option value="PSY2151260 DEVELOPMENTAL PSYCHOLOGY I">PSY2151260 DEVELOPMENTAL PSYCHOLOGY I</option>
+                                <option value="PSY2151270 RESEARCH METHODS IN PSYCHOLOGY">PSY2151270 RESEARCH METHODS IN PSYCHOLOGY</option>
+                                <option value="PSY2151280 STATISTICS FOR BEHAVIORAL SCIENCES I">PSY2151280 STATISTICS FOR BEHAVIORAL SCIENCES I</option>
+                                <option value="PSY2171780 SOCIAL PSYCHOLOGY I">PSY2171780 SOCIAL PSYCHOLOGY I</option>
+                                <option value="PSY3171810 PSYCHOPATHOLOGY">PSY3171810 PSYCHOPATHOLOGY</option>
+                                <option value="PSY3171820 PSYCHOLOGICAL ASSESSMENT">PSY3171820 PSYCHOLOGICAL ASSESSMENT</option>
+                                <option value="PSY3123570 HISTORY OF PSYCHOLOGY">PSY3123570 HISTORY OF PSYCHOLOGY</option>
+                                <option value="PSY3116836 EMOTIONS">PSY3116836 EMOTIONS</option>
+                                <option value="PSY4110615 BASIC INTERVIEW SKILLS (A)">PSY4110615 BASIC INTERVIEW SKILLS (A)</option>
+                                <option value="PSY4110615 BASIC INTERVIEW SKILLS (B)">PSY4110615 BASIC INTERVIEW SKILLS (B)</option>
+                                <option value="PSY4112809 FORENSIC PSYCHOLOGY">PSY4112809 FORENSIC PSYCHOLOGY</option>
+                                <option value="PSY4115539 SELECTIVE TOPICS IN SOCIAL PSYCHOLOGY">PSY4115539 SELECTIVE TOPICS IN SOCIAL PSYCHOLOGY</option>
+                                <option value="PSY4112814 INTRODUCTION TO PSYCHOANALYTIC THEORIES">PSY4112814 INTRODUCTION TO PSYCHOANALYTIC THEORIES</option>
+                                <option value="PSY4110609 EVOLUTIONARY PSYCHOLOGY">PSY4110609 EVOLUTIONARY PSYCHOLOGY</option>
+                                <option value="PSY4117109 TRAUMA AND MEMORY">PSY4117109 TRAUMA AND MEMORY</option>
+                                <option value="PSY3113424 SELECTIVE TOPICS IN DEVELOPMENTAL PSYCHOLOGY">PSY3113424 SELECTIVE TOPICS IN DEVELOPMENTAL PSYCHOLOGY</option>
+                                <option value="PSY3117108 READING AND RESEARCH IN PSYCHOLOGY">PSY3117108 READING AND RESEARCH IN PSYCHOLOGY</option>
+                                <option value="PSY3117047 GROWTH AFTER TRAUMA">PSY3117047 GROWTH AFTER TRAUMA</option>
+                                <option value="PSY4115805 STRESS AND TRAUMA">PSY4115805 STRESS AND TRAUMA</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="action-footer mt-4" style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;">
+                    <button class="btn btn-secondary" id="btn-student-skip" type="button">
+                        <span>Medipol Öğrencisi Değilim / Ek Puan Talebim Yok</span>
+                    </button>
+                    <button class="btn btn-accent" id="btn-student-submit">
+                        <span>Ek Puan Listesine Kaydol</span> <i class="fa-solid fa-user-plus"></i>
+                    </button>
+                </div>
+            </section>
+
+            <section id="view-thanks" class="card text-center">
+                <div class="thanks-icon-wrapper">
+                    <div class="thanks-circle">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                </div>
+                <h2 class="section-title mt-4">Katılımınız Başarıyla Tamamlandı!</h2>
+                <p class="thanks-text">Araştırmamıza sağladığınız değerli katkı için çok teşekkür ederiz. Artık bu sekmeyi güvenle kapatabilirsiniz.</p>
+                <div id="thanks-credit-status" class="mt-4" style="max-width: 520px; margin-left: auto; margin-right: auto;"></div>
+                <div class="thanks-footer-decor">
+                    <span class="dot-decor"></span>
+                    <span class="dot-decor active"></span>
+                    <span class="dot-decor"></span>
+                </div>
+            </section>
+
+            <!-- 12. ADMIN VIEW -->
+            <section id="view-admin" class="card">
+                <div class="admin-header-row">
+                    <h2 class="section-title text-gradient"><i class="fa-solid fa-lock"></i> Araştırmacı Yönetim Paneli
+                    </h2>
+                    <button class="btn btn-secondary btn-sm" id="btn-admin-logout">Çıkış Yap</button>
+                </div>
+
+                <div class="admin-grid">
+                    <!-- Stat Card 1 -->
+                    <div class="admin-stat-card">
+                        <span class="stat-title">Katılımcı Sayısı (Tarayıcıda Yedekli)</span>
+                        <span class="stat-value" id="admin-count-local">0</span>
+                    </div>
+
+                    <!-- Stat Card 2 -->
+                    <div class="admin-stat-card border-accent">
+                        <span class="stat-title">Anket Veri Gönderim Durumu</span>
+                        <span class="stat-value text-accent" id="admin-sheet-status">Yapılandırılmadı</span>
+                    </div>
+                </div>
+
+                <!-- Config Box -->
+                <div class="admin-config-section mt-4">
+                    <h3 class="config-title">Google Web App (API) Bağlantı Ayarları</h3>
+                    <p class="config-desc">Google E-Tablo scriptlerini yayına aldıktan sonra elde ettiğiniz Web App
+                        URL'lerini buraya yapıştırın. Bu ayarlar tarayıcınızda güvenle saklanacaktır.</p>
+
+                    <div class="form-grid mt-2">
+                        <div class="form-group full-width">
+                            <label class="form-label" for="config-survey-url">Araştırma Veri Tablosu API URL (Anket
+                                Cevapları)</label>
+                            <input type="url" id="config-survey-url" class="form-input code-font"
+                                placeholder="https://script.google.com/macros/s/.../exec">
+                        </div>
+                        <div class="form-group full-width">
+                            <label class="form-label" for="config-credits-url">Ek Puan Tablosu API URL (Öğrenci
+                                Bilgileri)</label>
+                            <input type="url" id="config-credits-url" class="form-input code-font"
+                                placeholder="https://script.google.com/macros/s/.../exec">
+                        </div>
+                    </div>
+                    <button class="btn btn-accent btn-sm mt-2" id="btn-save-config">Bağlantıları Kaydet</button>
+                </div>
+
+                <!-- QR Section -->
+                <div class="admin-qr-section mt-4">
+                    <h3 class="config-title">Katılım QR Kodu ve Çalışma Linki</h3>
+                    <div class="qr-content-wrapper">
+                        <div id="qr-code-container" class="qr-code-box">
+                            <!-- JS will dynamically draw QR here -->
+                        </div>
+                        <div class="qr-details">
+                            <p>Öğrencilerinizin formu kendi telefonlarından açması için aşağıdaki QR kodu yansıtabilir
+                                veya linki paylaşabilirsiniz:</p>
+                            <div class="copy-link-box mt-2">
+                                <input type="text" id="admin-app-url" class="form-input readonly-input" readonly
+                                    value="">
+                                <button class="btn btn-primary btn-sm" id="btn-copy-url"><i
+                                        class="fa-solid fa-copy"></i> Kopyala</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Local Data Table view -->
+                <div class="admin-data-section mt-4">
+                    <h3 class="config-title">Tarayıcıda Biriken Yedek Veriler (LocalStorage)</h3>
+                    <p class="config-desc mb-2">İnternet kesintisi durumunda katılımcıların verileri bu cihazda
+                        yedeklenir. Buradan yedek verileri doğrudan CSV olarak indirebilir veya sıfırlayabilirsiniz.</p>
+
+                    <div class="admin-actions-row">
+                        <button class="btn btn-primary" id="btn-download-survey-csv"><i
+                                class="fa-solid fa-download"></i> Anket Yedeklerini İndir (CSV)</button>
+                        <button class="btn btn-accent" id="btn-download-credits-csv"><i
+                                class="fa-solid fa-download"></i> Öğrenci Yedeklerini İndir (CSV)</button>
+                        <button class="btn btn-danger" id="btn-clear-local-data"><i class="fa-solid fa-trash-can"></i>
+                            Cihazı Sıfırla (Verileri Sil)</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>© 2026 Ahlaki Kararlar ve Üstbiliş Araştırması · Tüm hakları saklıdır.</p>
+            <p class="footer-secret" id="trigger-admin-login">Yönetici Girişi</p>
+        </footer>
+    </div>
+
+    <!-- Admin Password Modal -->
+    <div class="modal-overlay" id="admin-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Yönetici Girişi</h3>
+                <button class="modal-close" id="btn-close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label" for="admin-pass">Yönetici Şifresi</label>
+                    <input type="password" id="admin-pass" class="form-input" placeholder="Şifrenizi giriniz...">
+                    <div class="error-text mt-1" id="admin-login-error"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="btn-modal-cancel">İptal</button>
+                <button class="btn btn-primary" id="btn-modal-login">Giriş Yap</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gömülü Sohbet Modalı -->
+    <div id="chat-modal" class="chat-modal" style="display: none;">
+        <div class="chat-modal-backdrop" id="chat-modal-backdrop"></div>
+        <div class="chat-modal-container">
+            <div class="chat-modal-header">
+                <div class="chat-modal-title">
+                    <span id="chat-modal-title-text">Yapay Zeka Asistanı</span>
+                </div>
+                <button type="button" class="chat-modal-close-btn" id="btn-close-chat-modal" title="Pencereyi Kapat / Ankete Dön">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Ankete Dön</span>
+                </button>
+            </div>
+            <div class="chat-modal-body">
+                <div id="chat-iframe-loading" class="chat-iframe-loading">
+                    <div class="chat-modal-spinner"></div>
+                    <p>Sohbet asistanına bağlanılıyor, lütfen bekleyiniz...</p>
+                </div>
+                <iframe id="chat-iframe" src="" frameborder="0" allow="clipboard-write; fullscreen"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- External QR Code library (EasyQRCodeJS) -->
+    <script src="https://cdn.jsdelivr.net/gh/ushelp/EasyQRCodeJS@1.1.2/dist/easy.qrcode.min.js"></script>
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+
+</html>
