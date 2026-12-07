@@ -321,29 +321,21 @@ function applyCondition(month) {
 
 
 
-    // Kota dolumu sebebiyle 1-1 (Yapay Zekâ, Sıralama 1) kapatıldı (n >= 65).
+    // Kota dolumu sebebiyle 1-1 ve 1-2 (Yapay Zekâ koşulları) kapatıldı (n >= 65).
 
-    // Kalan 3 açık koşula eşit (4'er ay) dağıtım:
+    // Kalan 2 açık koşula eşit (6'şar ay) dağıtım:
 
-    // 1-4 (Ocak, Şubat, Mart, Nisan): Yapay Zekâ, Sıralama 2 (1-2)
+    // 1-6 (Ocak - Haziran): 3. koşul -> İnsan Asistan, Sıralama 1 (2-1)
 
-    // 5-8 (Mayıs, Haziran, Temmuz, Ağustos): İnsan Asistan, Sıralama 1 (2-1)
+    // 7-12 (Temmuz - Aralık): 4. koşul -> İnsan Asistan, Sıralama 2 (2-2)
 
-    // 9-12 (Eylül, Ekim, Kasım, Aralık): İnsan Asistan, Sıralama 2 (2-2)
-
-    if (month >= 1 && month <= 4) {
-
-        sessionData.muhatap = 1;
-
-        sessionData.siralama = 2;
-
-    } else if (month >= 5 && month <= 8) {
+    if (month >= 1 && month <= 6) {
 
         sessionData.muhatap = 2;
 
         sessionData.siralama = 1;
 
-    } else if (month >= 9 && month <= 12) {
+    } else if (month >= 7 && month <= 12) {
 
         sessionData.muhatap = 2;
 
